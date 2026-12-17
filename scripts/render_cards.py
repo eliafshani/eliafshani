@@ -73,21 +73,10 @@ def icon():
             + bar(44, 20, 47, 16, "#3755ee", 0) + bar(44, 48, 37, 16, "#f6ac25", .2) + bar(44, 76, 47, 16, "#3755ee", .4))
 
 def orb():
-    frames = []
-    for k in range(7):
-        t = 2 * math.pi * (k % 6) / 6
-        pts = []
-        for i in range(36):
-            a = 2 * math.pi * i / 36
-            r = 74 + 6 * math.sin(3 * a + t) + 4 * math.cos(5 * a - t)
-            pts.append(f"{r*math.cos(a):.1f} {r*math.sin(a):.1f}")
-        frames.append("M" + "L".join(pts) + "Z")
-    morph = "" if STATIC else f'<animate attributeName="d" dur="7s" repeatCount="indefinite" values="{";".join(frames)}"/>'
-    spin = "" if STATIC else '<animateTransform attributeName="patternTransform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/>'
-    return f"""<defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.5" fill="#181c24"/>{spin}</pattern>
-<radialGradient id="sh" cx=".35" cy=".3" r=".8"><stop stop-color="#f7f7f5" stop-opacity=".85"/><stop offset=".55" stop-color="#f7f7f5" stop-opacity=".25"/><stop offset="1" stop-color="#181c24" stop-opacity=".45"/></radialGradient>
-<clipPath id="blob"><path d="{frames[0]}">{morph}</path></clipPath></defs>
-<g clip-path="url(#blob)"><rect x="-90" y="-90" width="180" height="180" fill="url(#dots)"/><rect x="-90" y="-90" width="180" height="180" fill="url(#sh)"/></g>"""
+    import base64
+    data = base64.b64encode((OUT.parent / "assets" / "jarvis.png").read_bytes()).decode()
+    pulse = "" if STATIC else 'style="animation:breathe 4.2s cubic-bezier(.77,0,.175,1) infinite alternate"'
+    return f'<g class="fb" {pulse}><image x="-92" y="-92" width="184" height="184" href="data:image/png;base64,{data}"/></g>'
 
 def house():
     def glow(d):
@@ -104,6 +93,7 @@ ASSET_CSS = """
 @keyframes drift{from{transform:translateY(-8px) rotate(-1.5deg)}to{transform:translateY(10px) rotate(3deg)}}
 @keyframes tick{0%,8%{stroke-dashoffset:1}28%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
 @keyframes bar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.62)}}
+@keyframes breathe{from{transform:scale(.95)}to{transform:scale(1.04)}}
 @keyframes glow{0%,100%{opacity:.08}50%{opacity:.95}}
 """
 
