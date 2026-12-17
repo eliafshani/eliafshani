@@ -41,25 +41,87 @@ def anim(cls, delay, dur=0.7, ease="cubic-bezier(.16,1,.3,1)"):
 def write(name, label, w, h, body, css=""):
     (OUT / name).write_text(svg(w, h, body, css).replace("{label}", label))
 
+# ---------- floating assets (same objects as the site hero) ----------
+def floating(x, y, rot, delay, dur, inner):
+    drift = "" if STATIC else f'style="animation:drift {dur}s cubic-bezier(.77,0,.175,1) {-delay*3:.1f}s infinite alternate" '
+    return (f'<g transform="translate({x} {y})"><g {anim("enter", delay, .9, "cubic-bezier(.23,1,.32,1)")} class="fb">'
+            f'<g {drift}class="fb"><g transform="rotate({rot})">{inner}</g></g></g></g>')
+
+def planner():
+    rows = ""
+    for i in range(3):
+        y = 46 + i * 30
+        tick = ""
+        if i < 2:
+            draw = "" if STATIC else f'style="animation:tick 4s ease {i*.5}s infinite both"'
+            tick = f'<path d="M22.5 {y+11} l3 3 l6 -6.5" pathLength="1" stroke-dasharray="1" fill="none" stroke="#3463ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" {draw}/>'
+        rows += (f'<rect x="12" y="{y}" width="146" height="23" rx="7" fill="#fff" fill-opacity=".18"/>'
+                 f'<circle cx="27" cy="{y+11.5}" r="8.5" fill="#fff"/>{tick}'
+                 f'<rect x="45" y="{y+9}" width="{96 if i < 2 else 66}" height="5" rx="2.5" fill="#fff" fill-opacity=".67"/>')
+    return f"""<defs><linearGradient id="pl" x2="1" y2="1"><stop stop-color="#78bcff"/><stop offset=".8" stop-color="#2355ed"/></linearGradient></defs>
+<rect y="6" width="170" height="144" rx="18" fill="#143bba"/><rect width="170" height="144" rx="18" fill="url(#pl)"/>
+<text x="16" y="31" font-size="19" font-weight="700" letter-spacing="-.8" fill="#fff">FlowState</text>
+<text x="142" y="32" font-size="19" fill="#fff">&#10022;</text>{rows}"""
+
+def icon():
+    def bar(x, y, w, h, c, d):
+        st = "" if STATIC else f'style="transform-box:fill-box;transform-origin:left;animation:bar 3.6s cubic-bezier(.77,0,.175,1) {d}s infinite both"'
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{min(w,h)/2}" fill="{c}" {st}/>'
+    return ('<rect x="5" y="9" width="112" height="112" rx="28" fill="#aab2cc"/>'
+            '<rect width="112" height="112" rx="28" fill="#fff" stroke="#e2e5ef"/>'
+            '<rect x="22" y="20" width="16" height="72" rx="8" fill="#19204b"/>'
+            + bar(44, 20, 47, 16, "#3755ee", 0) + bar(44, 48, 37, 16, "#f6ac25", .2) + bar(44, 76, 47, 16, "#3755ee", .4))
+
+def orb():
+    frames = []
+    for k in range(7):
+        t = 2 * math.pi * (k % 6) / 6
+        pts = []
+        for i in range(36):
+            a = 2 * math.pi * i / 36
+            r = 74 + 6 * math.sin(3 * a + t) + 4 * math.cos(5 * a - t)
+            pts.append(f"{r*math.cos(a):.1f} {r*math.sin(a):.1f}")
+        frames.append("M" + "L".join(pts) + "Z")
+    morph = "" if STATIC else f'<animate attributeName="d" dur="7s" repeatCount="indefinite" values="{";".join(frames)}"/>'
+    spin = "" if STATIC else '<animateTransform attributeName="patternTransform" type="rotate" from="0" to="360" dur="40s" repeatCount="indefinite"/>'
+    return f"""<defs><pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.5" fill="#181c24"/>{spin}</pattern>
+<radialGradient id="sh" cx=".35" cy=".3" r=".8"><stop stop-color="#f7f7f5" stop-opacity=".85"/><stop offset=".55" stop-color="#f7f7f5" stop-opacity=".25"/><stop offset="1" stop-color="#181c24" stop-opacity=".45"/></radialGradient>
+<clipPath id="blob"><path d="{frames[0]}">{morph}</path></clipPath></defs>
+<g clip-path="url(#blob)"><rect x="-90" y="-90" width="180" height="180" fill="url(#dots)"/><rect x="-90" y="-90" width="180" height="180" fill="url(#sh)"/></g>"""
+
+def house():
+    def glow(d):
+        return "" if STATIC else f'style="animation:glow 4.5s ease-in-out {d}s infinite both"'
+    return f"""<path d="M0 100 L95 55 L190 100 L95 147 Z" fill="#e9e1d4"/><path d="M0 100 L95 147 V160 L0 113 Z" fill="#c4bdb2"/><path d="M190 100 L95 147 V160 L190 113 Z" fill="#aea597"/>
+<path d="M92 130 L136 108 L165 122 L121 144 Z" fill="#65cbdc" {glow(.6)}/>
+<path d="M35 42 L95 72 V126 L35 96 Z" fill="#e4ded2"/><path d="M95 72 L155 42 V96 L95 126 Z" fill="#cfc7b9"/>
+<path d="M27 40 L95 6 L163 40 L95 75 Z" fill="#fdfbf6" stroke="#d8d0c2"/>
+<path d="M45 57 L85 77 V110 L45 90 Z" fill="#303842"/><path d="M45 57 L85 77 V110 L45 90 Z" fill="#ffae51" {glow(0)}/>
+<path d="M105 77 L145 57 V90 L105 110 Z" fill="#303842"/><path d="M105 77 L145 57 V90 L105 110 Z" fill="#ffae51" {glow(.35)}/>"""
+
+ASSET_CSS = """
+@keyframes enter{from{opacity:0;transform:translateY(26px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translateY(-8px) rotate(-1.5deg)}to{transform:translateY(10px) rotate(3deg)}}
+@keyframes tick{0%,8%{stroke-dashoffset:1}28%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+@keyframes bar{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.62)}}
+@keyframes glow{0%,100%{opacity:.08}50%{opacity:.95}}
+"""
+
 # ---------- hero ----------
 def hero():
-    w, h = 960, 300
-    chips = ["Founder & CEO, FlowState", "Harvard CS50x", "Los Angeles, CA"]
-    cx, chip_svg = 56, ""
-    for i, c in enumerate(chips):
-        cw = len(c) * 7.6 + 36
-        chip_svg += (f'<g {anim("rise", 1.0 + i*0.12, .6)}><rect x="{cx}" y="222" width="{cw:.0f}" height="34" rx="17" '
-                     f'fill="{WHITE}" stroke="{LINE}"/>'
-                     f'<text x="{cx+cw/2:.0f}" y="244" text-anchor="middle" font-size="14" fill="{INK}">{c.replace("&","&amp;")}</text></g>')
-        cx += cw + 12
+    w, h = 960, 500
     body = f"""
 <rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="16" fill="{PAPER}" stroke="{LINE}"/>
-<g {anim("rise",0.1)}><text x="52" y="150" font-size="112" fill="{INK}"><tspan font-weight="600" letter-spacing="-6">Eli</tspan><tspan dx="22" font-style="italic" letter-spacing="-3" style="font-family:{SERIF}">Afshani</tspan><tspan fill="{BLUE}" font-weight="700">.</tspan></text></g>
-<g {anim("rise",0.6,.6)}><text x="56" y="194" font-size="18" fill="{TEXT}">Founder of <tspan fill="{BLUE}">FlowState</tspan>, an AI study platform I'm rolling out to schools.</text></g>
-{chip_svg}
-<g {anim("pop",0.4)} class="fb"><svg x="{w-138}" y="38" width="90" height="44" viewBox="171 402 912 450"><path fill="#084fcb" fill-rule="evenodd" d="{LOGO}"/></svg></g>
+<g {anim("rise",0.05)}><svg x="{w/2-37}" y="34" width="74" height="37" viewBox="171 402 912 450"><path fill="#084fcb" fill-rule="evenodd" d="{LOGO}"/></svg></g>
+{floating(42, 48, -6, .35, 6.5, house())}
+{floating(752, 56, 11, .48, 5.6, planner())}
+{floating(108, 344, -13, .61, 6.0, icon())}
+{floating(820, 392, 0, .74, 7.0, orb())}
+<g {anim("rise",0.12)}><text x="{w/2}" y="270" text-anchor="middle" font-size="128" fill="{INK}"><tspan font-weight="600" letter-spacing="-7">Eli</tspan><tspan dx="24" font-style="italic" letter-spacing="-3" style="font-family:{SERIF}">Afshani</tspan><tspan fill="{BLUE}" font-weight="700">.</tspan></text></g>
+<g {anim("rise",0.3,.6)}><text x="{w/2}" y="326" text-anchor="middle" font-size="21" fill="{TEXT}">Founder of <tspan fill="{BLUE}">FlowState</tspan>, an AI study platform</text><text x="{w/2}" y="356" text-anchor="middle" font-size="21" fill="{TEXT}">I'm rolling out to schools.</text></g>
+<g {anim("rise",0.45,.6)}><rect x="{w/2-91}" y="392" width="182" height="48" rx="24" fill="{INK}"/><text x="{w/2}" y="422" text-anchor="middle" font-size="16" font-weight="500" fill="#fff">See my work &#160;&#8595;</text></g>
 """
-    write("hero.svg", "Eli Afshani. Founder of FlowState, an AI study platform. Student builder in Los Angeles.", w, h, body)
+    write("hero.svg", "Eli Afshani. Founder of FlowState, an AI study platform. Student builder in Los Angeles.", w, h, body, ASSET_CSS)
 
 # ---------- hub ----------
 def hub():
