@@ -108,7 +108,7 @@ def hero():
 {floating(108, 344, -13, .61, 6.0, icon())}
 {floating(820, 392, 0, .74, 7.0, orb())}
 <g {anim("rise",0.12)}><text x="{w/2}" y="270" text-anchor="middle" font-size="128" fill="{INK}"><tspan font-weight="600" letter-spacing="-7">Eli</tspan><tspan dx="24" font-style="italic" letter-spacing="-3" style="font-family:{SERIF}">Afshani</tspan><tspan fill="{BLUE}" font-weight="700">.</tspan></text></g>
-<g {anim("rise",0.3,.6)}><text x="{w/2}" y="326" text-anchor="middle" font-size="21" fill="{TEXT}">Founder of <tspan fill="{BLUE}">FlowState</tspan>, an AI study platform</text><text x="{w/2}" y="356" text-anchor="middle" font-size="21" fill="{TEXT}">I'm rolling out to schools.</text></g>
+<g {anim("rise",0.3,.6)}><text x="{w/2}" y="326" text-anchor="middle" font-size="21" fill="{TEXT}">Founder of <tspan fill="{BLUE}">FlowState</tspan>, an AI study platform</text><text x="{w/2}" y="356" text-anchor="middle" font-size="21" fill="{TEXT}">I'm building for students.</text></g>
 <g {anim("rise",0.45,.6)}><rect x="{w/2-91}" y="392" width="182" height="48" rx="24" fill="{INK}"/><text x="{w/2}" y="422" text-anchor="middle" font-size="16" font-weight="500" fill="#fff">See my work &#160;&#8595;</text></g>
 """
     write("hero.svg", "Eli Afshani. Founder of FlowState, an AI study platform. Student builder in Los Angeles.", w, h, body, ASSET_CSS)
