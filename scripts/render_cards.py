@@ -170,7 +170,7 @@ def tile(name, kicker, big, label, delay):
 def main():
     hero(); hub()
     tile("tile-apps.svg", "APPS", 3, "apps I build for myself", 1.6)
-    tile("tile-credentials.svg", "CREDENTIALS", 5, "certificates and milestones", 1.75)
+    tile("tile-credentials.svg", "CREDENTIALS", 6, "certificates and milestones", 1.75)
     tile("tile-writing.svg", "WRITING", "Notes", "on what I build and learn", 1.9)
 
 main()
