@@ -4,4 +4,4 @@
 
 <a href="https://www.eliafshani.com/#apps"><img src="./cards/tile-apps.svg" alt="3 apps I build for myself" width="32.5%" /></a>
 <a href="https://www.eliafshani.com/#credentials"><img src="./cards/tile-credentials.svg" alt="6 certificates and milestones" width="32.5%" /></a>
-<a href="https://www.eliafshani.com/#writing"><img src="./cards/tile-writing.svg" alt="Notes on what I build and learn" width="32.5%" /></a>
+<a href="https://www.eliafshani.com/writing"><img src="./cards/tile-writing.svg" alt="Notes on what I build and learn" width="32.5%" /></a>
