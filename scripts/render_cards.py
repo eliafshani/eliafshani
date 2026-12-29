@@ -48,29 +48,18 @@ def floating(x, y, rot, delay, dur, inner):
             f'<g {drift}class="fb"><g transform="rotate({rot})">{inner}</g></g></g></g>')
 
 def planner():
-    rows = ""
-    for i in range(3):
-        y = 46 + i * 30
-        tick = ""
-        if i < 2:
-            draw = "" if STATIC else f'style="animation:tick 4s ease {i*.5}s infinite both"'
-            tick = f'<path d="M22.5 {y+11} l3 3 l6 -6.5" pathLength="1" stroke-dasharray="1" fill="none" stroke="#3463ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" {draw}/>'
-        rows += (f'<rect x="12" y="{y}" width="146" height="23" rx="7" fill="#fff" fill-opacity=".18"/>'
-                 f'<circle cx="27" cy="{y+11.5}" r="8.5" fill="#fff"/>{tick}'
-                 f'<rect x="45" y="{y+9}" width="{96 if i < 2 else 66}" height="5" rx="2.5" fill="#fff" fill-opacity=".67"/>')
-    return f"""<defs><linearGradient id="pl" x2="1" y2="1"><stop stop-color="#78bcff"/><stop offset=".8" stop-color="#2355ed"/></linearGradient></defs>
-<rect y="6" width="170" height="144" rx="18" fill="#143bba"/><rect width="170" height="144" rx="18" fill="url(#pl)"/>
-<text x="16" y="31" font-size="19" font-weight="700" letter-spacing="-.8" fill="#fff">FlowState</text>
-<text x="142" y="32" font-size="19" fill="#fff">&#10022;</text>{rows}"""
+    import base64
+    data = base64.b64encode((OUT.parent / "assets" / "flowstate-logo.webp").read_bytes()).decode()
+    return (f'<rect x="4" y="10" width="124" height="124" rx="28" fill="#143bba" fill-opacity=".25"/>'
+            f'<clipPath id="c-planner"><rect width="124" height="124" rx="28"/></clipPath>'
+            f'<image width="124" height="124" clip-path="url(#c-planner)" href="data:image/webp;base64,{data}"/>')
 
 def icon():
-    def bar(x, y, w, h, c, d):
-        st = "" if STATIC else f'style="transform-box:fill-box;transform-origin:left;animation:bar 3.6s cubic-bezier(.77,0,.175,1) {d}s infinite both"'
-        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{min(w,h)/2}" fill="{c}" {st}/>'
-    return ('<rect x="5" y="9" width="112" height="112" rx="28" fill="#aab2cc"/>'
-            '<rect width="112" height="112" rx="28" fill="#fff" stroke="#e2e5ef"/>'
-            '<rect x="22" y="20" width="16" height="72" rx="8" fill="#19204b"/>'
-            + bar(44, 20, 47, 16, "#3755ee", 0) + bar(44, 48, 37, 16, "#f6ac25", .2) + bar(44, 76, 47, 16, "#3755ee", .4))
+    import base64
+    data = base64.b64encode((OUT.parent / "assets" / "ensemble-icon.webp").read_bytes()).decode()
+    return (f'<rect x="4" y="10" width="112" height="112" rx="28" fill="#18265a" fill-opacity=".25"/>'
+            f'<clipPath id="c-icon"><rect width="112" height="112" rx="28"/></clipPath>'
+            f'<image width="112" height="112" clip-path="url(#c-icon)" href="data:image/webp;base64,{data}"/>')
 
 def orb():
     import base64
