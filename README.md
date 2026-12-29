@@ -1,4 +1,4 @@
-<a href="https://www.eliafshani.com"><img src="./cards/hero.svg" alt="Eli Afshani. Founder of FlowState, an AI study platform. Student builder in Los Angeles." width="100%" /></a>
+<a href="https://www.eliafshani.com"><img src="./cards/hero.svg" alt="Eli Afshani. App builder in Los Angeles." width="100%" /></a>
 
 <a href="https://www.eliafshani.com/#apps"><img src="./cards/hub.svg" alt="Eli connects to four things he builds: FlowState, Ensemble, Jarvis and Afshani Home." width="100%" /></a>
 
